@@ -1,0 +1,30 @@
+<div class="container mt-4">
+  <h3 class="text-center mb-4">User Create & Search</h3>
+
+   <!-- search  -->
+  <div class="mb-3">
+    <input type="text" class="form-control" placeholder="Search By Name..." [(ngModel)]="searchText"
+      (input)="searchUser()">
+  </div>
+  <div class="card p-3 mb-4 shadow">
+    <input type="text" class="form-control mb-2" placeholder="Name" name="name" [(ngModel)]="name">
+    <input type="email" class="form-control mb-3" placeholder="Email" name="name" [(ngModel)]="email">
+
+    <button class="btn btn-success" (click)="createUser()">Create User</button>
+  </div>
+
+  <table class="table table-bordered text-center shadow">
+    <thead class="table-dark">
+      <tr>
+        <th>Name</th>
+        <th>Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let user of users">
+        <td>{{user.name}}</td>
+        <td>{{user.email}}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
